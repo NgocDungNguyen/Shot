@@ -1,0 +1,506 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bang! Prank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+      }
+      .no-scroll {
+        overflow: hidden;
+        height: 100vh;
+      }
+      .fade-glitch {
+        animation: fadeGlitch 0.5s linear forwards;
+        opacity: 1;
+      }
+      @keyframes fadeGlitch {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .glitch {
+        animation: glitch-anim 0.4s linear infinite;
+      }
+      @keyframes glitch-anim {
+        0% { filter: none; }
+        10% { filter: contrast(1.5) brightness(1.2) hue-rotate(10deg); }
+        20% { filter: blur(2px) contrast(1.2); }
+        30% { filter: none; }
+        40% { filter: hue-rotate(-10deg) brightness(0.8); }
+        50% { filter: none; }
+        60% { filter: blur(1.5px) contrast(1.3); }
+        70% { filter: none; }
+        80% { filter: hue-rotate(15deg) brightness(1.1); }
+        90% { filter: none; }
+        100% { filter: none; }
+      }
+      .vertical-lines {
+        pointer-events: none;
+        position: absolute;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: 31;
+        mix-blend-mode: lighten;
+      }
+      .vertical-line {
+        position: absolute;
+        width: 2px;
+        height: 100%;
+        opacity: 0.8;
+        background: linear-gradient(to bottom, #00ff00 0%, #00ff00 100%);
+        animation: vline-flicker 0.18s infinite alternate, vline-shake 0.7s infinite linear;
+        filter: drop-shadow(0 0 6px #00ff00) blur(0.5px);
+      }
+      .vertical-line.red {
+        background: linear-gradient(to bottom, #ff0000 0%, #ff0000 100%);
+        opacity: 0.7;
+        animation-delay: 0.05s, 0.1s;
+        filter: drop-shadow(0 0 8px #ff0000) blur(0.7px);
+      }
+      .vertical-line.blue {
+        background: linear-gradient(to bottom, #00ffff 0%, #00ffff 100%);
+        opacity: 0.5;
+        animation-delay: 0.1s, 0.2s;
+        filter: drop-shadow(0 0 8px #00ffff) blur(0.7px);
+      }
+      .vertical-line.white {
+        background: linear-gradient(to bottom, #fff 0%, #fff 100%);
+        opacity: 0.3;
+        animation-delay: 0.15s, 0.3s;
+        filter: drop-shadow(0 0 10px #fff) blur(1px);
+      }
+      .vertical-line.yellow {
+        background: linear-gradient(to bottom, #ffff00 0%, #ffff00 100%);
+        opacity: 0.4;
+        animation-delay: 0.2s, 0.4s;
+        filter: drop-shadow(0 0 10px #ffff00) blur(1px);
+      }
+      @keyframes vline-flicker {
+        0% { opacity: 0.8; }
+        100% { opacity: 0.2; }
+      }
+      @keyframes vline-shake {
+        0% { transform: translateY(0) scaleY(1); }
+        10% { transform: translateY(-2px) scaleY(1.05);}
+        20% { transform: translateY(2px) scaleY(0.95);}
+        30% { transform: translateY(-1px) scaleY(1.1);}
+        40% { transform: translateY(1px) scaleY(0.9);}
+        50% { transform: translateY(0) scaleY(1);}
+        60% { transform: translateY(2px) scaleY(1.05);}
+        70% { transform: translateY(-2px) scaleY(0.95);}
+        80% { transform: translateY(1px) scaleY(1.1);}
+        90% { transform: translateY(-1px) scaleY(0.9);}
+        100% { transform: translateY(0) scaleY(1);}
+      }
+      .rotate-notice {
+        z-index: 50;
+        background: rgba(20,20,20,0.98);
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        position: fixed;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+      }
+      .rotate-icon {
+        font-size: 2.5rem;
+        color: #a5b4fc;
+        animation: rotate-anim 1.2s infinite linear;
+      }
+      @keyframes rotate-anim {
+        0% { transform: rotate(0deg);}
+        100% { transform: rotate(360deg);}
+      }
+      .crack-bg {
+        background-image: url('Crack.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 40;
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        pointer-events: none;
+      }
+      .glitch-overlay {
+        pointer-events: none;
+        position: absolute;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: 35;
+        background: repeating-linear-gradient(0deg, rgba(255,0,0,0.07) 0 2px, transparent 2px 4px), repeating-linear-gradient(90deg, rgba(0,255,0,0.07) 0 2px, transparent 2px 4px);
+        mix-blend-mode: lighten;
+        opacity: 0.7;
+      }
+      /* Hide native video controls on mobile and desktop */
+      video::-webkit-media-controls-panel,
+      video::-webkit-media-controls,
+      video::-webkit-media-controls-enclosure,
+      video::-webkit-media-controls-play-button,
+      video::-webkit-media-controls-start-playback-button,
+      video::-webkit-media-controls-timeline,
+      video::-webkit-media-controls-current-time-display,
+      video::-webkit-media-controls-time-remaining-display,
+      video::-webkit-media-controls-volume-slider,
+      video::-webkit-media-controls-mute-button,
+      video::-webkit-media-controls-fullscreen-button {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        height: 0 !important;
+        width: 0 !important;
+      }
+      video::-webkit-media-controls-overlay-play-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-play-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-timeline {
+        display: none !important;
+      }
+      video::-webkit-media-controls-current-time-display {
+        display: none !important;
+      }
+      video::-webkit-media-controls-time-remaining-display {
+        display: none !important;
+      }
+      video::-webkit-media-controls-volume-slider {
+        display: none !important;
+      }
+      video::-webkit-media-controls-mute-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-fullscreen-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-seek-back-button,
+      video::-webkit-media-controls-seek-forward-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-rewind-button,
+      video::-webkit-media-controls-fast-forward-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-toggle-closed-captions-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-toggle-pip-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-toggle-airplay-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-toggle-fullscreen-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-overlay-enclosure {
+        display: none !important;
+      }
+      video::-webkit-media-controls-panel {
+        display: none !important;
+      }
+      video::-webkit-media-controls {
+        display: none !important;
+      }
+      video::-webkit-media-controls-enclosure {
+        display: none !important;
+      }
+      video::-webkit-media-controls-play-button {
+        display: none !important;
+      }
+      video::-webkit-media-controls-start-playback-button {
+        display: none !important;
+      }
+      /* Hide controls for Firefox */
+      video::-moz-media-controls {
+        display: none !important;
+      }
+      video::-moz-media-controls-enclosure {
+        display: none !important;
+      }
+      video::-moz-media-controls-panel {
+        display: none !important;
+      }
+      video::-moz-media-controls-play-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-timeline {
+        display: none !important;
+      }
+      video::-moz-media-controls-current-time-display {
+        display: none !important;
+      }
+      video::-moz-media-controls-time-remaining-display {
+        display: none !important;
+      }
+      video::-moz-media-controls-volume-slider {
+        display: none !important;
+      }
+      video::-moz-media-controls-mute-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-fullscreen-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-seek-back-button,
+      video::-moz-media-controls-seek-forward-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-rewind-button,
+      video::-moz-media-controls-fast-forward-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-toggle-closed-captions-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-toggle-pip-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-toggle-airplay-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-toggle-fullscreen-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-overlay-enclosure {
+        display: none !important;
+      }
+      video::-moz-media-controls-panel {
+        display: none !important;
+      }
+      video::-moz-media-controls {
+        display: none !important;
+      }
+      video::-moz-media-controls-enclosure {
+        display: none !important;
+      }
+      video::-moz-media-controls-play-button {
+        display: none !important;
+      }
+      video::-moz-media-controls-start-playback-button {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-black min-h-screen flex items-center justify-center transition-all duration-500" id="body">
+    <div id="rotate-notice" class="rotate-notice fixed inset-0 flex flex-col items-center justify-center">
+      <span class="rotate-icon"><i class="fas fa-mobile-alt"></i> <i class="fas fa-sync-alt ml-2"></i></span>
+      <span>Please rotate your phone horizontally</span>
+    </div>
+    <div id="prank-container" class="w-full h-screen flex items-center justify-center relative bg-black overflow-hidden">
+      <button id="start-btn" class="hidden bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xl font-bold py-4 px-10 rounded-full shadow-lg transition-all duration-300 active:scale-95 focus:outline-none flex flex-col items-center gap-2 z-10">
+        <span><i class="fas fa-bolt text-2xl"></i></span>
+        <span>Tap to Start</span>
+      </button>
+      <div id="video-container" class="hidden w-full h-full flex items-center justify-center absolute top-0 left-0 z-20 bg-black">
+        <div class="relative w-full h-full flex items-center justify-center">
+          <video id="prank-video" class="rounded-xl shadow-2xl w-[90vw] h-[90vh] max-h-[90vh] max-w-[90vw] object-cover bg-black" preload="auto" playsinline tabindex="-1"></video>
+          <div id="glitch-overlay" class="glitch-overlay hidden"></div>
+          <div id="vertical-lines" class="vertical-lines pointer-events-none hidden">
+            <div class="vertical-line" style="left: 3vw; height: 100%;"></div>
+            <div class="vertical-line red" style="left: 8vw; height: 100%;"></div>
+            <div class="vertical-line blue" style="left: 13vw; height: 100%;"></div>
+            <div class="vertical-line white" style="left: 17vw; height: 100%;"></div>
+            <div class="vertical-line yellow" style="left: 21vw; height: 100%;"></div>
+            <div class="vertical-line" style="left: 27vw; height: 100%;"></div>
+            <div class="vertical-line red" style="left: 32vw; height: 100%;"></div>
+            <div class="vertical-line blue" style="left: 37vw; height: 100%;"></div>
+            <div class="vertical-line white" style="left: 41vw; height: 100%;"></div>
+            <div class="vertical-line yellow" style="left: 45vw; height: 100%;"></div>
+            <div class="vertical-line" style="left: 51vw; height: 100%;"></div>
+            <div class="vertical-line red" style="left: 56vw; height: 100%;"></div>
+            <div class="vertical-line blue" style="left: 61vw; height: 100%;"></div>
+            <div class="vertical-line white" style="left: 65vw; height: 100%;"></div>
+            <div class="vertical-line yellow" style="left: 69vw; height: 100%;"></div>
+            <div class="vertical-line" style="left: 75vw; height: 100%;"></div>
+            <div class="vertical-line red" style="left: 80vw; height: 100%;"></div>
+            <div class="vertical-line blue" style="left: 85vw; height: 100%;"></div>
+            <div class="vertical-line white" style="left: 89vw; height: 100%;"></div>
+            <div class="vertical-line yellow" style="left: 93vw; height: 100%;"></div>
+          </div>
+        </div>
+      </div>
+      <div id="crack-bg" class="crack-bg hidden"></div>
+      <audio id="bang-audio" src="Gunshot Sound Effect.mp3" preload="auto"></audio>
+    </div>
+    <script>
+      document.body.classList.add('no-scroll');
+
+      // Set video source dynamically to avoid browser controls
+      const prankVideo = document.getElementById('prank-video');
+      prankVideo.src = "Vid.mp4";
+      prankVideo.setAttribute('playsinline', '');
+      prankVideo.setAttribute('tabindex', '-1');
+      prankVideo.setAttribute('controls', false);
+      prankVideo.setAttribute('autoplay', false);
+
+      // Hide controls on iOS/Android
+      prankVideo.controls = false;
+
+      // Prevent video controls from showing on click/focus
+      prankVideo.addEventListener('focus', e => { e.preventDefault(); prankVideo.blur(); });
+      prankVideo.addEventListener('click', e => { e.preventDefault(); prankVideo.blur(); });
+
+      function checkOrientation() {
+        if(window.matchMedia("(orientation: landscape)").matches) {
+          document.getElementById('rotate-notice').style.display = 'none';
+          document.getElementById('prank-container').style.display = 'flex';
+        } else {
+          document.getElementById('rotate-notice').style.display = 'flex';
+          document.getElementById('prank-container').style.display = 'none';
+        }
+      }
+      window.addEventListener('orientationchange', checkOrientation);
+      window.addEventListener('resize', checkOrientation);
+      checkOrientation();
+
+      setTimeout(() => {
+        if(window.matchMedia("(orientation: landscape)").matches) {
+          document.getElementById('start-btn').classList.remove('hidden');
+        }
+      }, 1200);
+
+      const startBtn = document.getElementById('start-btn');
+      const videoContainer = document.getElementById('video-container');
+      const bangAudio = document.getElementById('bang-audio');
+      const body = document.getElementById('body');
+      const glitchOverlay = document.getElementById('glitch-overlay');
+      const verticalLines = document.getElementById('vertical-lines');
+      const crackBg = document.getElementById('crack-bg');
+      let vlineFlicker;
+      let timers = [];
+      let hasEnded = false;
+
+      function requestFullscreen(elem) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+
+      function clearAllTimers() {
+        for (let i = 0; i < timers.length; i++) {
+          clearTimeout(timers[i]);
+        }
+        timers = [];
+        clearInterval(vlineFlicker);
+      }
+
+      startBtn.addEventListener('click', () => {
+        clearAllTimers();
+        hasEnded = false;
+        startBtn.classList.add('hidden');
+        videoContainer.classList.remove('hidden');
+        crackBg.classList.add('hidden');
+        verticalLines.classList.add('hidden');
+        glitchOverlay.classList.add('hidden');
+        prankVideo.classList.remove('glitch');
+        prankVideo.currentTime = 0;
+        prankVideo.muted = false;
+        prankVideo.volume = 1.0;
+        prankVideo.play();
+
+        prankVideo.addEventListener('play', function() {
+          requestFullscreen(prankVideo);
+        }, { once: true });
+
+        // At 2.5s: show glitch fade effect (overlay + video glitch)
+        timers.push(setTimeout(() => {
+          glitchOverlay.classList.remove('hidden');
+          glitchOverlay.classList.add('fade-glitch');
+          prankVideo.classList.add('glitch');
+        }, 2500));
+
+        // At 7s: remove glitch effect
+        timers.push(setTimeout(() => {
+          glitchOverlay.classList.add('hidden');
+          glitchOverlay.classList.remove('fade-glitch');
+          prankVideo.classList.remove('glitch');
+        }, 7000));
+
+        // At 9s: show vertical lines and keep glitching video until end
+        timers.push(setTimeout(() => {
+          verticalLines.classList.remove('hidden');
+          prankVideo.classList.add('glitch');
+          vlineFlicker = setInterval(() => {
+            Array.from(verticalLines.children).forEach(line => {
+              // Make the lines more broken: randomize opacity, height, and add random left shift
+              line.style.opacity = (Math.random() * 0.7 + 0.2).toFixed(2);
+              line.style.height = (90 + Math.random() * 10) + "%";
+              line.style.top = (Math.random() * 5) + "%";
+              line.style.left = (parseFloat(line.style.left) + (Math.random() - 0.5) * 1.5) + "vw";
+            });
+          }, 80);
+        }, 9000));
+
+        // At 15.5s: play bang sound
+        timers.push(setTimeout(() => {
+          bangAudio.volume = 0.8;
+          bangAudio.currentTime = 0;
+          bangAudio.play();
+        }, 15500));
+
+        // At 16.1s: show crack screen (right after bang is at top state)
+        timers.push(setTimeout(() => {
+          crackBg.classList.remove('hidden');
+          // Keep video playing behind the crack
+        }, 16400));
+
+        // After 60s, reset everything
+        timers.push(setTimeout(() => {
+          if (!hasEnded) {
+            resetPrank();
+          }
+        }, 60000));
+
+        // After video ends, wait 5 seconds then reset
+        prankVideo.addEventListener('ended', function() {
+          hasEnded = true;
+          timers.push(setTimeout(() => {
+            resetPrank();
+          }, 5000));
+        }, { once: true });
+      });
+
+      function resetPrank() {
+        clearAllTimers();
+        verticalLines.classList.add('hidden');
+        crackBg.classList.add('hidden');
+        glitchOverlay.classList.add('hidden');
+        prankVideo.classList.remove('glitch');
+        videoContainer.classList.add('hidden');
+        document.getElementById('start-btn').classList.remove('hidden');
+      }
+
+      bangAudio.addEventListener('play', () => {
+        document.body.classList.add('no-scroll');
+      });
+
+      function resizeVideo() {
+        if(window.matchMedia("(orientation: landscape)").matches) {
+          prankVideo.style.width = "90vw";
+          prankVideo.style.height = "90vh";
+        } else {
+          prankVideo.style.width = "100vw";
+          prankVideo.style.height = "56vw";
+        }
+      }
+      window.addEventListener('resize', resizeVideo);
+      window.addEventListener('orientationchange', resizeVideo);
+      resizeVideo();
+    </script>
+  </body>
+</html>
